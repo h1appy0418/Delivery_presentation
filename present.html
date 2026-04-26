@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>EFS Platform - CCIT4080 Delivery Presentation</title>
+
+    <!-- Slide.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.min.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Styles - SCALED FOR PERFECT FIT */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .reveal {
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+        }
+
+        .reveal .slides {
+            text-align: left;
+            height: 100%;
+        }
+
+        .reveal .slides > section {
+            padding: 12px 30px !important;
+            height: 100%;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+        }
+
+        /* Smaller typography overall */
+        .reveal h1 {
+            color: #1E3A5F;
+            font-size: 2.1em;
+            margin-bottom: 0.25em;
+            letter-spacing: -0.02em;
+        }
+
+        .reveal h2 {
+            color: #1E3A5F;
+            font-size: 1.5em;
+            border-left: 4px solid #3B82F6;
+            padding-left: 16px;
+            margin-bottom: 0.35em;
+        }
+
+        .reveal h3 {
+            color: #4B5563;
+            font-size: 1.0em;
+            margin-bottom: 0.2em;
+        }
+
+        .reveal p, .reveal li, .reveal td {
+            font-size: 0.68em;
+            line-height: 1.35;
+            color: #374151;
+        }
+
+        .reveal ul, .reveal ol {
+            margin-left: 1.2em;
+        }
+
+        .reveal li {
+            margin: 0.18em 0;
+        }
+
+        /* Compact Components */
+        .platform-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #1E3A5F, #3B82F6);
+            color: white;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.65em;
+            margin-bottom: 10px;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 6px 0;
+        }
+
+        .module-card {
+            background: #F3F4F6;
+            border-radius: 8px;
+            padding: 8px 10px;
+            border-left: 3px solid #3B82F6;
+            transition: transform 0.2s;
+        }
+
+        .module-number {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: #3B82F6;
+            margin-bottom: 2px;
+        }
+
+        .module-title {
+            font-weight: 700;
+            font-size: 0.8em;
+            color: #1E3A5F;
+            margin-bottom: 3px;
+        }
+
+        .module-desc {
+            font-size: 0.6em;
+            color: #6B7280;
+            line-height: 1.3;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 8px 0;
+        }
+
+        .problem-card {
+            background: #FEF2F2;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .problem-icon {
+            font-size: 1.5em;
+            margin-bottom: 4px;
+        }
+
+        .problem-title {
+            font-weight: 700;
+            color: #DC2626;
+            margin-bottom: 4px;
+            font-size: 0.75em;
+        }
+
+        .step-timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 5px;
+            background: #F3F4F6;
+            margin: 0 3px;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            width: 26px;
+            height: 26px;
+            background: #3B82F6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 4px;
+            font-weight: 700;
+            font-size: 0.7em;
+        }
+
+        .placeholder-box {
+            background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+            border: 2px dashed #9CA3AF;
+            border-radius: 8px;
+            padding: 10px 10px;
+            text-align: center;
+            margin: 6px 0;
+        }
+
+        .placeholder-box i {
+            font-size: 1.3em;
+            color: #9CA3AF;
+            margin-bottom: 4px;
+        }
+
+        .credit-table {
+            background: #F0FDF4;
+            border-radius: 8px;
+            padding: 6px 10px;
+            margin: 6px 0;
+        }
+
+        .table-compare {
+            display: grid;
+            grid-template-columns: 1fr 2fr 2fr;
+            gap: 6px;
+            margin: 8px 0;
+        }
+
+        .compare-header {
+            font-weight: 700;
+            background: #1E3A5F;
+            color: white;
+            padding: 5px;
+            border-radius: 6px;
+            font-size: 0.62em;
+            text-align: center;
+        }
+
+        .compare-cell {
+            background: #F3F4F6;
+            padding: 5px;
+            border-radius: 6px;
+            font-size: 0.58em;
+        }
+
+        .check-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin: 8px 0;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.62em;
+        }
+
+        .check-item i {
+            color: #22C55E;
+            font-size: 0.85em;
+        }
+
+        .info-banner {
+            background: #EFF6FF;
+            border-left: 4px solid #3B82F6;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin: 6px 0;
+            font-size: 0.62em;
+        }
+
+        .privacy-badge {
+            background: #F3E8FF;
+            border: 1px solid #A855F7;
+            border-radius: 8px;
+            padding: 5px 8px;
+            text-align: center;
+            font-size: 0.62em;
+            margin: 6px 0;
+        }
+
+        .demo-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            color: white;
+            margin: 6px 0;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 8px;
+            padding-top: 5px;
+            border-top: 1px solid #E5E7EB;
+            font-size: 0.52em;
+            color: #9CA3AF;
+        }
+
+        /* Two-column layout helper */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 6px 0;
+        }
+
+        /* Compact text */
+        .compact-text p {
+            margin: 2px 0;
+            font-size: 0.62em;
+        }
+
+        @media (max-width: 768px) {
+            .module-grid, .problem-grid, .step-timeline {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+            .step {
+                margin: 3px 0;
+            }
+            .reveal h1 {
+                font-size: 1.7em;
+            }
+            .reveal h2 {
+                font-size: 1.3em;
+            }
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        /* Ensure content fits within slide height */
+        .reveal .slides section .stretch {
+            flex: 1 0 auto;
+        }
+
+        /* Scrollable content if needed (as fallback) */
+        .scrollable {
+            overflow-y: auto;
+            max-height: 460px;
+            padding-right: 10px;
+        }
+
+        /* Better spacing for lists */
+        .compact-list {
+            margin: 3px 0;
+        }
+        .compact-list li {
+            margin: 1px 0;
+        }
+        
+        /* Additional small adjustments */
+        .reveal .slides > section > *:first-child {
+            margin-top: 0;
+        }
+        .reveal .slides > section > *:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* SLIDE 2 SPECIFIC TUNING - even more compact */
+        .slide2-module-grid {
+            gap: 8px !important;
+            margin: 4px 0 !important;
+        }
+        .slide2-module-card {
+            padding: 6px 8px !important;
+        }
+        .slide2-module-number {
+            font-size: 1.1em !important;
+        }
+        .slide2-module-title {
+            font-size: 0.75em !important;
+        }
+        .slide2-module-desc {
+            font-size: 0.55em !important;
+        }
+        .slide2-info-banner {
+            padding: 4px 8px !important;
+            margin: 4px 0 !important;
+            font-size: 0.58em !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- SLIDE 1: TITLE - NO IMAGE PLACEHOLDER -->
+            <section>
+                <div style="text-align: center;">
+                    <h1 style="font-size: 2.2em; margin-bottom: 0.2em;">Educational Facilitation System</h1>
+                    <h1 style="font-size: 1.1em; color: #3B82F6; margin-bottom: 1em;">(EFS)</h1>
+
+                    <p style="margin-top: 20px;"><strong>CCIT4080 – Project on Knowledge Product Development</strong></p>
+                    <p>Class CL15 | Group 07</p>
+
+                    <div style="margin-top: 35px;">
+                        <p style="margin: 2px 0;">Xavier Wong (20296532)</p>
+                        <p style="margin: 2px 0;">Kwok Ho Yin (20293303)</p>
+                        <p style="margin: 2px 0;">Young Ho Tim (20293048)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 2: WHAT IS EFS - NO IMAGE PLACEHOLDER -->
+            <section>
+                <h2 style="margin-bottom: 0.3em;">A Web Platform That Does Four Things</h2>
+
+                <div class="module-grid slide2-module-grid" style="gap: 8px; margin: 8px 0 6px 0;">
+                    <div class="module-card slide2-module-card" style="padding: 8px 10px;">
+                        <div class="module-number slide2-module-number" style="font-size: 1.2em;">01</div>
+                        <div class="module-title slide2-module-title" style="font-size: 0.8em;">Timetable Planner</div>
+                        <div class="module-desc slide2-module-desc" style="font-size: 0.58em;">Plan course schedules without PDF nightmares</div>
+                    </div>
+                    <div class="module-card slide2-module-card" style="padding: 8px 10px;">
+                        <div class="module-number slide2-module-number" style="font-size: 1.2em;">02</div>
+                        <div class="module-title slide2-module-title" style="font-size: 0.8em;">Group Formation</div>
+                        <div class="module-desc slide2-module-desc" style="font-size: 0.58em;">Find study partners without WhatsApp chaos</div>
+                    </div>
+                    <div class="module-card slide2-module-card" style="padding: 8px 10px;">
+                        <div class="module-number slide2-module-number" style="font-size: 1.2em;">03</div>
+                        <div class="module-title slide2-module-title" style="font-size: 0.8em;">Questionnaire Exchange</div>
+                        <div class="module-desc slide2-module-desc" style="font-size: 0.58em;">Get survey responses without begging</div>
+                    </div>
+                    <div class="module-card slide2-module-card" style="padding: 8px 10px;">
+                        <div class="module-number slide2-module-number" style="font-size: 1.2em;">04</div>
+                        <div class="module-title slide2-module-title" style="font-size: 0.8em;">Materials Repository</div>
+                        <div class="module-desc slide2-module-desc" style="font-size: 0.58em;">Access course resources in one place</div>
+                    </div>
+                </div>
+
+                <div class="info-banner slide2-info-banner" style="text-align: center; padding: 5px 10px; font-size: 0.6em;">
+                    <strong>One login. One dashboard. Four solutions.</strong>
+                </div>
+            </section>
+
+            <!-- SLIDE 3: WHY WE BUILT THIS - NO IMAGE PLACEHOLDER -->
+            <section>
+                <h2 style="margin-bottom: 0.3em;">Three Problems Students Face Every Semester</h2>
+
+                <div class="problem-grid" style="margin-top: 8px;">
+                    <div class="problem-card">
+                        <div class="problem-icon">📅</div>
+                        <div class="problem-title">Problem 1: Scheduling</div>
+                        <div style="font-size: 0.58em;">• Multiple PDF timetables<br>• Manual overlap checking<br>• Takes hours, errors happen</div>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">👥</div>
+                        <div class="problem-title">Problem 2: Study Partners</div>
+                        <div style="font-size: 0.58em;">• WhatsApp/Telegram posts<br>• No filter by major/skill<br>• Public contact exposure</div>
+                    </div>
+                    <div class="problem-card">
+                        <div class="problem-icon">📊</div>
+                        <div class="problem-title">Problem 3: Surveys</div>
+                        <div style="font-size: 0.58em;">• Every EAP II needs 30<br>• Hundreds asking at once<br>• Survey fatigue</div>
+                    </div>
+                </div>
+
+                <div class="info-banner" style="background: #FEE2E2; text-align: center; margin-top: 10px;">
+                    <strong style="color: #DC2626;">EFS solves all three problems in one platform.</strong>
+                </div>
+            </section>
+
+            <!-- SLIDE 4: HOW TO USE - SIX STEPS -->
+            <section>
+                <h2>Six Steps to Get Started</h2>
+
+                <div class="step-timeline">
+                    <div class="step"><div class="step-number">1</div><div style="font-size: 0.55em;">Register</div></div>
+                    <div class="step"><div class="step-number">2</div><div style="font-size: 0.55em;">Wait Approval</div></div>
+                    <div class="step"><div class="step-number">3</div><div style="font-size: 0.55em;">Login</div></div>
+                    <div class="step"><div class="step-number">4</div><div style="font-size: 0.55em;">Timetable</div></div>
+                    <div class="step"><div class="step-number">5</div><div style="font-size: 0.55em;">Partners</div></div>
+                    <div class="step"><div class="step-number">6</div><div style="font-size: 0.55em;">Surveys</div></div>
+                </div>
+
+                <div class="compact-text">
+                    <p>1. Register an account with student ID and student card photo</p>
+                    <p>2. Wait for admin approval (email notification sent)</p>
+                    <p>3. Log in to your dashboard</p>
+                    <p>4. Build your timetable (search, drag, drop, save)</p>
+                    <p>5. Create group requests or browse others</p>
+                    <p>6. Post questionnaires and fill others for credits</p>
+                </div>
+
+                <p class="footer-note" style="margin-top: 5px;">The live demo will show every step in action.</p>
+            </section>
+
+            <!-- SLIDE 5: STEP 1 - REGISTRATION -->
+            <section>
+                <h2>Step 1: Create Your Account</h2>
+
+                <div class="two-column">
+                    <div class="compact-text">
+                        <p><strong>What the user does:</strong></p>
+                        <p>• Enters student ID<br>• Enters email address<br>• Creates a password<br>• Uploads student ID card photo<br>• Clicks submit</p>
+                        <div class="info-banner" style="margin-top: 5px;">
+                            <strong>Why this matters:</strong><br>
+                            Prevents non-HKU SPACE students.
+                        </div>
+                    </div>
+                    <img src="Screenshot_of_registration.png">
+                </div>
+
+                <div class="info-banner" style="background: #F0FDF4; border-left-color: #22C55E;">
+                    <strong>Behind the scenes:</strong> Account → "pending" status → Admin email notification → Wait for approval
+                </div>
+            </section>
+
+            <!-- SLIDE 6: STEP 2 - ADMIN APPROVAL -->
+            <section>
+                <h2>Step 2: Admin Approves Your Account</h2>
+
+                <div class="two-column">
+                    <img src="Screenshot_of_admin_pending_list.png">
+                    <div class="compact-text">
+                        <p><strong>What the admin does:</strong></p>
+                        <p>• Logs into admin dashboard<br>• Views pending accounts<br>• Verifies student ID photo<br>• Clicks Approve or Reject</p>
+                        <div class="info-banner" style="margin-top: 5px;">
+                            <strong>Why this matters:</strong><br>
+                            Ensures only verified students.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-banner" style="background: #EFF6FF;">
+                    <strong>What the user receives:</strong> Approval email + Starting credit balance of 5
+                </div>
+            </section>
+
+            <!-- SLIDE 7: STEP 3 - DASHBOARD -->
+            <section>
+                <h2>Step 3: Log In to Your Dashboard</h2>
+
+                <div class="two-column">
+                    <div class="compact-text">
+                        <p><strong>What the user sees:</strong></p>
+                        <p>• Welcome message with student ID<br>• Credit balance (starts at 5)<br>• Quick action buttons<br>• Recent activity feed</p>
+                        <p><strong style="margin-top: 5px; display: block;">Access:</strong></p>
+                        <p>✓ Timetable Planner<br>✓ Group Formation<br>✓ Questionnaire Exchange<br>✓ Materials Repository<br>✓ Profile Settings</p>
+                    </div>
+                    <img src="Screenshot_of_user_dashboard.png">
+                </div>
+            </section>
+
+            <!-- SLIDE 8: STEP 4 - TIMETABLE -->
+            <section>
+                <h2>Step 4: Plan Your Schedule</h2>
+
+                <div class="two-column">
+                    <img src="Screenshot_of_calendar_with_courses.png">
+                    <div class="compact-text">
+                        <p><strong>How to use:</strong></p>
+                        <p>• <strong>Find</strong> — Type course code<br>• <strong>Add</strong> — Click add button<br>• <strong>Remove</strong> — Click remove button<br>• <strong>Save</strong> — Click Save<br>• <strong>Export</strong> — Download as PNG</p>
+                    </div>
+                </div>
+
+            
+            </section>
+
+            <!-- SLIDE 9: STEP 5 - STUDY PARTNERS -->
+            <section>
+                <h2>Step 5: Find Study Partners</h2>
+
+                <div class="two-column">
+                    <div class="compact-text">
+                        <p><strong>Create a request:</strong></p>
+                        <p>1. Click "Create Request"<br>2. Fill in major, description<br>3. Optional: GPA, DSE, phone<br>4. Submit</p>
+                        <p><strong>Respond:</strong></p>
+                        <p>1. Browse requests<br>2. Filter by major<br>3. Click "Send Invite"<br>4. Type a message<br>5. System sends email</p>
+                    </div>
+                    <img src="Screenshot_of_group_request.png">
+                </div>
+
+                <div class="privacy-badge">
+                    <i class="fas fa-lock"></i> <strong>Privacy:</strong> Your email is never shown publicly.
+                </div>
+            </section>
+
+            <!-- SLIDE 10: STEP 6 - QUESTIONNAIRES -->
+            <section>
+                <h2>Step 6: Post and Fill Surveys</h2>
+
+                <div class="credit-table" style="padding: 5px 8px;">
+                    <p><strong>Credit system:</strong> New user = 3 credits | Post = -1 credit | Fill = +1 credit</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="compact-text">
+                        <p><strong>To post a survey:</strong></p>
+                        <p>1. Click "Create Questionnaire"<br>2. Enter description + link<br>3. Set target (e.g., 30)<br>4. Submit (credits -1)</p>
+                    </div>
+                    <div class="compact-text">
+                        <p><strong>To fill a survey:</strong></p>
+                        <p>1. Browse questionnaires<br>2. Click "Open Link"<br>3. Complete the survey<br>4. Click "Fill" (credits +1)</p>
+                    </div>
+                </div>
+                <p class="footer-note" style="margin-top: 3px;"><strong>Target reached:</strong> Questionnaire → "Completed" status</p>
+                <img src="Screenshot_of_questionnaire.png" width="40%" height="40%" style="margin:auto;">
+            </section>
+
+            <!-- SLIDE 11: BONUS FEATURE - MATERIALS -->
+            <section>
+                <h2>Access Course Materials</h2>
+
+                <div class="two-column">
+                    <img src="Screenshot_of_materials_by_course.png">
+                    <div class="compact-text">
+                        <p><strong>Students can:</strong></p>
+                        <p>• Browse by course code<br>• Search for courses<br>• Download files (PDF, images)<br>• See download counts</p>
+                        <div class="info-banner" style="margin-top: 5px;">
+                            <strong>Why this helps:</strong><br>
+                            All resources in one place.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-banner" style="background: #FEF2F2; border-left-color: #EF4444;">
+                    <strong>Admins can:</strong> Upload materials, assign to courses, control quality
+                </div>
+            </section>
+
+            <!-- SLIDE 12: PROFILE MANAGEMENT -->
+            <section>
+                <h2>Control Your Information</h2>
+
+                <div class="two-column">
+                    <div class="compact-text">
+                        <p><strong>What you can edit:</strong></p>
+                        <p>• Phone number<br>• Major and year<br>• GPA and DSE score<br>• Skills<br>• About me bio</p>
+                        <div class="privacy-badge" style="margin-top: 5px;">
+                            <i class="fas fa-shield-alt"></i> <strong>Privacy:</strong> You choose what to share — Email never public
+                        </div>
+                    </div>
+                    <img src="Screenshot_of_profile_edit_form.png">
+                </div>
+            </section>
+
+            <!-- SLIDE 13: HOW EFS SOLVES THE PROBLEMS -->
+            <section>
+                <h2>Before EFS vs. After EFS</h2>
+
+                <div class="table-compare">
+                    <div class="compare-header">Problem</div>
+                    <div class="compare-header">Before</div>
+                    <div class="compare-header">After EFS</div>
+
+                    <div class="compare-cell"><strong>Scheduling</strong></div>
+                    <div class="compare-cell">Manual PDF checking, guesswork</div>
+  
+
+                    <div class="compare-cell"><strong>Study Groups</strong></div>
+                    <div class="compare-cell">WhatsApp posts, public contact</div>
+                    <div class="compare-cell" style="background: #DCFCE7;">Structured requests, private invites</div>
+
+                    <div class="compare-cell"><strong>Surveys</strong></div>
+                    <div class="compare-cell">Spamming, begging, fatigue</div>
+                    <div class="compare-cell" style="background: #DCFCE7;">Credit system, fair exchange</div>
+                </div>
+
+                <div class="info-banner" style="text-align: center; margin-top: 6px;">
+                    <strong>EFS replaces five different tools with one integrated platform.</strong>
+                </div>
+            </section>
+
+            <!-- SLIDE 14: LIVE DEMO PREVIEW -->
+            <section>
+                <h2>Live Demonstration Coming Next</h2>
+
+
+                <div class="two-column" style="margin-top: 8px;">
+                    <div style="font-size: 0.58em;">
+                        • Creating a student account<br>• Admin approving account<br>• Logging to dashboard<br>• Building a timetable
+                    </div>
+                    <div style="font-size: 0.58em;">
+                        • Creating group request<br>• Posting & filling surveys<br>• Browsing materials<br>• Editing profile
+                    </div>
+                </div>
+
+                <p class="footer-note" style="margin-top: 5px;">The platform is live at the URL shown in the demo.</p>
+            </section>
+
+            <!-- SLIDE 15: SUMMARY -->
+            <section>
+                <h2>What We Built</h2>
+
+                <div class="check-list">
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Displays HKU SPACE course data</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Drag-and-drop timetables</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Auto conflict detection</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Private study group matching</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Fair credit survey exchange</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Organized course materials</div>
+                </div>
+
+                
+
+                <div style="text-align: center; margin-top: 8px;">
+                    <h3 style="color: #1E3A5F; font-size: 1.0em;">One platform. Four problems solved.</h3>
+                    <p style="margin-top: 8px;"><strong>Thank you for watching. Now let me show you the live demo.</strong></p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Slide.js Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            width: 1280,
+            height: 720,
+            margin: 0.05,
+            minScale: 0.2,
+            maxScale: 1.5,
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true,
+            slideNumber: 'c/t',
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade'
+        });
+    </script>
+</body>
+</html>
